@@ -9,8 +9,21 @@ import rio.fortytwo.avaj.simulator.JetPlane;
 public class AircraftFactory {
 
     private static int next_id = 0;
+    private static AircraftFactory aircraftFactoryInstance;
 
-    public static Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) {
+    private AircraftFactory() {
+
+    }
+
+    public static AircraftFactory getInstance() {
+
+        if (aircraftFactoryInstance == null)
+            aircraftFactoryInstance = new AircraftFactory();
+
+        return aircraftFactoryInstance;
+    }
+
+    public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) {
 
 
         String type = p_type.trim().toLowerCase();
