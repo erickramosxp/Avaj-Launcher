@@ -37,10 +37,8 @@ public class Balloon extends Aircraft  {
         }
         Coordinates newCoordinates = new Coordinates(longitude, latitude, height);
         this.coordinates = newCoordinates;
+        if (height <= 0) {
+            this.weatherTower.unregister(this);
+        }
     }
-
-    @Override
-    public void registerTower(WeatherTower p_tower) {
-        this.weatherTower = p_tower;
-    };
 }

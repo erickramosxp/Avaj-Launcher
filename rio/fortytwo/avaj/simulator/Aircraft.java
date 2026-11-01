@@ -17,4 +17,10 @@ public abstract class Aircraft implements Flyable {
         this.coordinates = p_coordinates;
         this.id = p_id;
     }
+
+    @Override
+    public void registerTower(WeatherTower p_tower) {
+        this.weatherTower = p_tower;
+        this.weatherTower.register(this);
+    };
 }
