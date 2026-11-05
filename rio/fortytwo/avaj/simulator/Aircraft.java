@@ -23,4 +23,10 @@ public abstract class Aircraft implements Flyable {
         this.weatherTower = p_tower;
         this.weatherTower.register(this);
     };
+
+    @Override
+    public String toString() {
+
+        return this.getClass().getSimpleName() + "#" + this.name + "(" + this.id + ")";
+    }
 }
