@@ -24,20 +24,25 @@ public class Helicopter extends Aircraft {
             case "SUN" -> {
                 longitude = longitude + 10;
                 height = height + 2;
+                Logger.getInstance().log(this + ": This is hot.");
             }
             case "RAIN" -> {
                 longitude = longitude + 5;
+                Logger.getInstance().log(this + ": It's raining cats and dogs! Turn on the windshield wipers!");
             }
             case "FOG" -> {
                 longitude = longitude + 1;
+                Logger.getInstance().log(this + ": Can't see through this fog, flying by faith now.");
             }
             case "SNOW" -> {
                 height = height - 12;
+                Logger.getInstance().log(this + ":  My rotor is going to freeze!");
             }
         }
         Coordinates newCoordinates = new Coordinates(longitude, latitude, height);
         this.coordinates = newCoordinates;
         if (height <= 0) {
+            Logger.getInstance().log(this + ": landing.");
             this.weatherTower.unregister(this);
         }
     }
