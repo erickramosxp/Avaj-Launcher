@@ -1,5 +1,6 @@
 package rio.fortytwo.avaj.simulator;
 
+import rio.fortytwo.avaj.simulator.ScenarioReader;
 public class Simulator {
     
 
@@ -11,6 +12,11 @@ public class Simulator {
 
         ScenarioReader reader = new ScenarioReader(args[0]);
 
-        
+        try {
+            reader.validFile();
+            reader.validInput();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
