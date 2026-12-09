@@ -19,18 +19,21 @@ public class Simulator {
             reader.validInput();
         } catch (InvalidScenarioException | ScenarioFileException e) {
             System.out.println("Error: " + e.getMessage());
+            return ;
         } 
 
-        WeatherTower weatherTower = new WeatherTower();
-
-        List<Flyable> flyables = reader.getFlyables();
-
-        for (Flyable flyable: flyables) {
-            flyable.registerTower(weatherTower);
-        }
-
-        for (int i = 0; i < reader.getRoundTimes(); i++) {
-            weatherTower.changeWeather();
+        try (Logger logger = Logger.getInstance()) {
+            WeatherTower weatherTower = new WeatherTower();
+    
+            List<Flyable> flyables = reader.getFlyables();
+    
+            for (Flyable flyable: flyables) {
+                flyable.registerTower(weatherTower);
+            }
+    
+            for (int i = 0; i < reader.getRoundTimes(); i++) {
+                weatherTower.changeWeather();
+            }
         }
     }
 }
