@@ -63,10 +63,22 @@ public class ScenarioReader {
 
         lines.forEach(l -> {
 
-            String[] line = l.split(" "); 
+            String[] line = l.split(" ");
+
+            if (line.length != 5) {
+                throw new IllegalArgumentException("Invalid number of arguments, please verify the scenario file, the correct format is:\n [TYPE] [NAME] [LONGITUDE] [LATITUDE] [HEIGHT]");
+            }
+
+            if (!validAircraftType(line[0])) {
+                throw new IllegalArgumentException("Invalid type of Aircraft, please verify the scenario file, allowed types is Balloon, JetPlane and Helicopter");
+            }
+
+            if(!isNumeric(line[2]) || !isNumeric(line[3]) || !isNumeric(line[4])) {
+                throw new IllegalArgumentException("The coordinates must be integer numbers, please verify the scenario file");
+            }
+
 
             content.add(List.of(line));
-            // System.out.println(line[0]);
         });
 
         content.forEach(
@@ -79,5 +91,19 @@ public class ScenarioReader {
     private boolean validAircraftType(String Aircraft) {
 
         return aircrafts.contains(Aircraft);
+    }
+
+    private boolean isNumeric(String str) {
+        
+        if(str == null || str.isEmpty()) {
+            return false;
+        }
+
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
