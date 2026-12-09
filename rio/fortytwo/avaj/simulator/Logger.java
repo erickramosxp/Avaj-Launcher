@@ -30,8 +30,9 @@ public class Logger implements AutoCloseable {
     }
 
     @Override
-    public void close() throws Exception {
-        file.close();
+    public void close(){
+        if (file != null)
+            file.close();
     }
 
 }

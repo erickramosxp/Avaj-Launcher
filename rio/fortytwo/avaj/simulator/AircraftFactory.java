@@ -23,7 +23,7 @@ public class AircraftFactory {
         return aircraftFactoryInstance;
     }
 
-    public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) {
+    public Flyable newAircraft(String p_type, String p_name, Coordinates p_coordinates) throws InvalidScenarioException {
 
 
         String type = p_type.trim().toLowerCase();
@@ -40,7 +40,7 @@ public class AircraftFactory {
                 flyable = new JetPlane(++next_id, p_name, p_coordinates);
                 break;
             default:
-                throw new IllegalArgumentException("Type of Flyable not valid.");
+                throw new InvalidScenarioException("Invalid type of Aircraft, please verify the scenario file with the allowed types");
         }
 
         return flyable;

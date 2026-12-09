@@ -1,13 +1,10 @@
 package rio.fortytwo.avaj.simulator;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class ScenarioReader {
@@ -16,94 +13,88 @@ public class ScenarioReader {
     private String filePath;
     private int roundTimes;
     private List<String> lines;
-    private List<List<String>> content = new ArrayList<>();
-    private List<String> aircrafts = List.of("Balloon", "JetPlane", "Helicopter");
+    private List<Flyable> flyables = new ArrayList<>();
 
     public ScenarioReader(String file) {
         this.filePath = file;
     }
 
-    public void validFile() throws FileNotFoundException {
+    public void validFile() throws ScenarioFileException, InvalidScenarioException {
 
         if (!Files.exists(Path.of(filePath))) {
-            throw new FileNotFoundException();
+            throw new ScenarioFileException("File not found");
         }
 
         try {
             lines = Files.readAllLines(Paths.get(filePath));
 
             if (lines.size() == 0) {
-                throw new IllegalArgumentException("File cannot be empty");
+                throw new InvalidScenarioException("File cannot be empty");
             }
-            /* Primeira linha do arquivo e a quantidade de aeronaves */
-            roundTimes = Integer.parseInt(lines.get(0));
-            if (roundTimes == 0) {
-                throw new IllegalArgumentException("Numbers of rounds cannot be zero");
+            /* Primeira linha do arquivo e a quantidade de rodadas */
+            roundTimes = Integer.parseInt(lines.get(0).trim());
+            if (roundTimes <= 0) {
+                throw new InvalidScenarioException("Number of rounds must be a positive integer.");
             }
 
             if (lines.size() <= 1) {
-                throw new IllegalArgumentException("There aren't enough elements.");
+                throw new InvalidScenarioException("There aren't enough elements.");
             }
             // lines.forEach(System.out::println);
             lines.remove(0);
             
         } catch (NumberFormatException e) {
-            e.printStackTrace();
+            throw new InvalidScenarioException("First line must be a valid positive integer.");
         }
         catch (IOException e) {
-            e.printStackTrace();
+            throw new ScenarioFileException("Error reading scenario file: " + e.getMessage());
         }
 
 
 
     }
 
-    public void validInput() {
+    public void validInput() throws InvalidScenarioException {
 
 
-        lines.forEach(l -> {
+        for (String l : lines) {
 
             String[] line = l.split(" ");
 
             if (line.length != 5) {
-                throw new IllegalArgumentException("Invalid number of arguments, please verify the scenario file, the correct format is:\n [TYPE] [NAME] [LONGITUDE] [LATITUDE] [HEIGHT]");
+                throw new InvalidScenarioException("Invalid number of arguments, please verify the scenario file, the correct format is:\n [TYPE] [NAME] [LONGITUDE] [LATITUDE] [HEIGHT]");
             }
 
-            if (!validAircraftType(line[0])) {
-                throw new IllegalArgumentException("Invalid type of Aircraft, please verify the scenario file, allowed types is Balloon, JetPlane and Helicopter");
-            }
+            int longitude = parseCoordinate(line[2]);
+            int latitude = parseCoordinate(line[3]);
+            int height = parseCoordinate(line[4]);
 
-            if(!isNumeric(line[2]) || !isNumeric(line[3]) || !isNumeric(line[4])) {
-                throw new IllegalArgumentException("The coordinates must be integer numbers, please verify the scenario file");
-            }
-
-
-            content.add(List.of(line));
-        });
-
-        content.forEach(
-            c -> {
-                System.out.println(c);
-            }
-        );
+            Coordinates coordinate = new Coordinates(longitude, latitude, height);
+            flyables.add(AircraftFactory.getInstance().newAircraft(line[0], line[1], coordinate));
+        }
     }
 
-    private boolean validAircraftType(String Aircraft) {
-
-        return aircrafts.contains(Aircraft);
-    }
-
-    private boolean isNumeric(String str) {
+    private int parseCoordinate(String str) throws InvalidScenarioException {
         
         if(str == null || str.isEmpty()) {
-            return false;
+            throw new InvalidScenarioException("The coordinates cannot be empty, please verify the scenario file");
         }
 
         try {
-            Integer.parseInt(str);
-            return true;
+            int nb = Integer.parseInt(str);
+            if (nb < 0)
+                throw new InvalidScenarioException("The coordinates must be positive integer numbers, please verify the scenario file");
+            return nb;
         } catch (NumberFormatException e) {
-            return false;
+            throw new InvalidScenarioException("The coordinates must be integer numbers, please verify the scenario file");
         }
+    }
+
+    public int getRoundTimes() {
+        return  this.roundTimes;
+    }
+
+    public List<Flyable> getFlyables() {
+        return this.flyables;
     }
 }
