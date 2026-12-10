@@ -1,4 +1,4 @@
-package rio.fortytwo.avaj.simulator;
+package rio.fortytwo.avaj.weather;
 
 public enum Weather {
     

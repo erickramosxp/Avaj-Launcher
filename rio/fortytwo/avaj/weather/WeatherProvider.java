@@ -1,4 +1,4 @@
-package rio.fortytwo.avaj.simulator;
+package rio.fortytwo.avaj.weather;
 
 import java.util.Arrays;
 
@@ -26,9 +26,9 @@ public class WeatherProvider {
 
     public String getCurrentWeather(Coordinates p_coordinates) {
 
-        int sum = p_coordinates.getHeight() + p_coordinates.getLatitude() + p_coordinates.getLongitude();
+        long sum = (long) p_coordinates.getHeight() + (long) p_coordinates.getLatitude() + (long) p_coordinates.getLongitude();
         
-        return weather[sum % 4];
+        return weather[(int)(sum % 4)];
     }
 
 }

@@ -1,7 +1,7 @@
-package rio.fortytwo.avaj.simulator;
+package rio.fortytwo.avaj.weather;
 
 import rio.fortytwo.avaj.simulator.Coordinates;
-import rio.fortytwo.avaj.simulator.Tower;
+import rio.fortytwo.avaj.weather.Tower;
 
 public class WeatherTower extends Tower {
 

@@ -7,6 +7,9 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+import rio.fortytwo.avaj.exceptions.InvalidScenarioException;
+import rio.fortytwo.avaj.exceptions.ScenarioFileException;
+
 public class ScenarioReader {
     
 

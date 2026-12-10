@@ -42,7 +42,7 @@ public class JetPlane extends Aircraft {
         Coordinates newCoordinates = new Coordinates(longitude, latitude, height);
         this.coordinates = newCoordinates;
         if (height <= 0) {
-            Logger.getInstance().log(this + ": landing.");
+            Logger.getInstance().log(this + " landing.");
             this.weatherTower.unregister(this);
         }
     }

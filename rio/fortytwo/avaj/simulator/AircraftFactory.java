@@ -2,6 +2,7 @@ package rio.fortytwo.avaj.simulator;
 
 import rio.fortytwo.avaj.simulator.Flyable;
 import rio.fortytwo.avaj.simulator.Coordinates;
+import rio.fortytwo.avaj.exceptions.InvalidScenarioException;
 import rio.fortytwo.avaj.simulator.Balloon;
 import rio.fortytwo.avaj.simulator.Helicopter;
 import rio.fortytwo.avaj.simulator.JetPlane;

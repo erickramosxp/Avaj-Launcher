@@ -2,7 +2,10 @@ package rio.fortytwo.avaj.simulator;
 
 import java.util.List;
 
+import rio.fortytwo.avaj.exceptions.InvalidScenarioException;
+import rio.fortytwo.avaj.exceptions.ScenarioFileException;
 import rio.fortytwo.avaj.simulator.ScenarioReader;
+import rio.fortytwo.avaj.weather.WeatherTower;
 public class Simulator {
     
 

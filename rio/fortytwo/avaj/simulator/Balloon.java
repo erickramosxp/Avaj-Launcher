@@ -28,7 +28,7 @@ public class Balloon extends Aircraft  {
             }
             case "RAIN" -> {
                 height = height - 5;
-                Logger.getInstance().log(this + ":  Damn you rain! You messed up my balloon.");
+                Logger.getInstance().log(this + ": Damn you rain! You messed up my balloon.");
             }
             case "FOG" -> {
                 height = height - 3;
@@ -36,13 +36,13 @@ public class Balloon extends Aircraft  {
             }
             case "SNOW" -> {
                 height = height - 15;
-                Logger.getInstance().log(this + ":  It's snowing. We're gonna crash.");
+                Logger.getInstance().log(this + ": It's snowing. We're gonna crash.");
             }
         }
         Coordinates newCoordinates = new Coordinates(longitude, latitude, height);
         this.coordinates = newCoordinates;
         if (height <= 0) {
-            Logger.getInstance().log(this + ": landing.");
+            Logger.getInstance().log(this + " landing.");
             this.weatherTower.unregister(this);
         }
     }

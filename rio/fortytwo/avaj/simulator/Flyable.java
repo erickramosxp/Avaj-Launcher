@@ -1,6 +1,6 @@
 package rio.fortytwo.avaj.simulator;
 
-import rio.fortytwo.avaj.simulator.WeatherTower;
+import rio.fortytwo.avaj.weather.WeatherTower;
 
 public interface Flyable {
 

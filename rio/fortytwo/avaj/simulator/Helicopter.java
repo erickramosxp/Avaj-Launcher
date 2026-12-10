@@ -36,13 +36,13 @@ public class Helicopter extends Aircraft {
             }
             case "SNOW" -> {
                 height = height - 12;
-                Logger.getInstance().log(this + ":  My rotor is going to freeze!");
+                Logger.getInstance().log(this + ": My rotor is going to freeze!");
             }
         }
         Coordinates newCoordinates = new Coordinates(longitude, latitude, height);
         this.coordinates = newCoordinates;
         if (height <= 0) {
-            Logger.getInstance().log(this + ": landing.");
+            Logger.getInstance().log(this + " landing.");
             this.weatherTower.unregister(this);
         }
     }
