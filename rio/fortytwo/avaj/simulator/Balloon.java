@@ -22,7 +22,7 @@ public class Balloon extends Aircraft  {
         
         switch (weather) {
             case "SUN" -> {
-                longitude = longitude + 2;
+                longitude = safeAdd(longitude, 2);
                 height = height + 4;
                 Logger.getInstance().log(this + ": Let's enjoy the good weather and take some pics.");
             }

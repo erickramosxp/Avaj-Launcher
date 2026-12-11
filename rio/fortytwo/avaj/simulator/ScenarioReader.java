@@ -2,6 +2,7 @@ package rio.fortytwo.avaj.simulator;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -24,8 +25,13 @@ public class ScenarioReader {
 
     public void validFile() throws ScenarioFileException, InvalidScenarioException {
 
-        if (!Files.exists(Path.of(filePath))) {
-            throw new ScenarioFileException("File not found");
+        try {
+            if (!Files.exists(Path.of(filePath))) {
+                throw new ScenarioFileException("File not found");
+            }
+
+        } catch (InvalidPathException e) {
+            throw new ScenarioFileException("Invalid file path: " + e.getMessage());
         }
 
         try {
@@ -34,7 +40,6 @@ public class ScenarioReader {
             if (lines.size() == 0) {
                 throw new InvalidScenarioException("File cannot be empty");
             }
-            /* Primeira linha do arquivo e a quantidade de rodadas */
             roundTimes = Integer.parseInt(lines.get(0).trim());
             if (roundTimes <= 0) {
                 throw new InvalidScenarioException("Number of rounds must be a positive integer.");
@@ -43,7 +48,6 @@ public class ScenarioReader {
             if (lines.size() <= 1) {
                 throw new InvalidScenarioException("There aren't enough elements.");
             }
-            // lines.forEach(System.out::println);
             lines.remove(0);
             
         } catch (NumberFormatException e) {

@@ -18,6 +18,15 @@ public abstract class Aircraft implements Flyable {
         this.id = p_id;
     }
 
+    protected int safeAdd(int value, int delta) {
+        long nb = (long) value + delta;
+
+        if (nb > Integer.MAX_VALUE)
+            nb = Integer.MAX_VALUE;
+
+        return (int) nb;
+    }
+
     @Override
     public void registerTower(WeatherTower p_tower) {
         this.weatherTower = p_tower;

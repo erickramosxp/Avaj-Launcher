@@ -22,16 +22,16 @@ public class JetPlane extends Aircraft {
         
         switch (weather) {
             case "SUN" -> {
-                latitude = latitude + 10;
+                latitude = safeAdd(latitude, 10);
                 height = height + 2;
                 Logger.getInstance().log(this + ": It's sunny, time to break the sound barrier.");
             }
             case "RAIN" -> {
-                latitude = latitude + 5;
+                latitude = safeAdd(latitude, 5);
                 Logger.getInstance().log(this + ": It's raining. Better watch out for lightings.");
             }
             case "FOG" -> {
-                latitude = latitude + 1;
+                latitude = safeAdd(latitude, 1);
                 Logger.getInstance().log(this + ": Warning: zero visibility, radar is our best friend.");
             }
             case "SNOW" -> {

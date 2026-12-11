@@ -22,16 +22,16 @@ public class Helicopter extends Aircraft {
         
         switch (weather) {
             case "SUN" -> {
-                longitude = longitude + 10;
+                longitude = safeAdd(longitude, 10);
                 height = height + 2;
                 Logger.getInstance().log(this + ": This is hot.");
             }
             case "RAIN" -> {
-                longitude = longitude + 5;
+                longitude = safeAdd(longitude, 5);
                 Logger.getInstance().log(this + ": It's raining cats and dogs! Turn on the windshield wipers!");
             }
             case "FOG" -> {
-                longitude = longitude + 1;
+                longitude = safeAdd(longitude, 1);
                 Logger.getInstance().log(this + ": Can't see through this fog, flying by faith now.");
             }
             case "SNOW" -> {
